@@ -1,0 +1,90 @@
+DENEK 04 — 3 CAN, SES EFEKTLERİ VE AÇIK UÇLU LAZER
+================================
+
+Bu paket, gönderdiğin Unity projesinin düzenlenmiş tam kopyasıdır.
+Unity sürümü: 6000.3.12f1 (ProjectVersion.txt ile aynı).
+
+NASIL AÇILIR?
+-------------
+1. ZIP'e sağ tıkla > Tümünü Ayıkla. Ayrı bir klasöre çıkart.
+2. Unity Hub > Projects > Add > Add project from disk yolunu kullan.
+3. İçinde Assets, Packages ve ProjectSettings klasörleri bulunan
+   DENEK04_3Can_Ses_Lazer klasörünü seç.
+4. Projeyi 6000.3.12f1 sürümüyle aç. İlk içe aktarma tamamlanana kadar bekle.
+   Paket önbelleği yoksa Unity paketleri indirmek için internet isteyebilir.
+5. Project penceresinde Assets > Scenes > Main Menü sahnesini çift tıkla.
+6. Üstteki Play üçgenine, oyunda Başla düğmesine bas.
+   Oyunu doğrudan denemek için SampleScene sahnesini de açabilirsin.
+
+OYNANIŞ
+-------
+- Space / Boşluk: zemindeyken zıpla.
+- Sol üstte CAN: 3 / 3, sağ üstte para sayacı görünür.
+- İlk ayrı engel teması: 2 can. İkinci ayrı temas: 1 can.
+- Üçüncü geçerli hasar: 0 can, düşme hareketi, oyun sonu ve yeniden başlatma.
+- Hasardan sonra 1,2 saniye koruma vardır. Karakterin görünürlüğü değişir;
+  bu sürede ek temas can azaltmaz. Temas edilen engel kaldırılır.
+- Yeniden başlatma yeni bir oyun açar: 3 can ve sıfır para.
+
+EKLENEN SESLER
+--------------
+- Jump.wav: başarılı zıplama.
+- Coin.wav: para toplama.
+- Hit.wav: ilk iki can kaybı.
+- GameOver.wav: son canın bitmesi.
+- Click.wav: Başla ve yeniden başlatma düğmeleri.
+
+Ses dosyaları Assets/Resources/GameAudio içinde hazırdır.
+Can sayacı da sahneye bağlanmıştır. Inspector'a elle dosya sürüklemen gerekmez.
+
+UNITY İÇİNDE HIZLI KONTROL
+-------------------------
+Play kapalıyken üst menüden:
+Tools > DENEK-04 > Can ve Ses Kontrolu
+
+Bu menü gerçek PlayerLives sınıfını, içe aktarılan sesleri ve sahne dosyalarını
+kontrol eder. Başarıyla tamamlanırsa 16 başarılı kontrol gösterir. Bu menü
+çarpışma fiziğinin, ekran görünümünün ve sesin duyulmasının yerini tutmaz.
+
+SON OYNANIŞ KONTROLÜ
+-------------------
+[ ] Başla düğmesi çalışıyor ve sesi duyuluyor.
+[ ] Yeni oyunda 3 can görünüyor.
+[ ] Space ile zıplanıyor ve zıplama sesi duyuluyor.
+[ ] Para toplanınca sayaç artıyor ve para sesi duyuluyor.
+[ ] İlk iki hasarda ses geliyor; oyun devam ediyor, can 2 ve 1 oluyor.
+[ ] Koruma sırasında arka arkaya temaslar ek can azaltmıyor.
+[ ] Üçüncü ayrı hasarda 0 can ve oyun sonu sesi geliyor.
+[ ] Oyun sonu yazısı ve yeniden başlatma düğmesi açılıyor.
+[ ] Yeniden başlatınca can 3, para 0; zıplama ve sesler tekrar çalışıyor.
+
+SES DUYULMUYORSA
+----------------
+Game penceresindeki Mute Audio / sesi kapatma seçeneğini ve Windows ses
+karıştırıcısındaki Unity ses seviyesini kontrol et. Ses dosyalarını Project
+penceresinden seçerek Inspector önizlemesinden ayrı ayrı da dinleyebilirsin.
+
+PAKET VE TEST DURUMU
+-------------------
+Assets, Packages, ProjectSettings ve mevcut .meta bağlantıları korunmuştur.
+Library, Temp ve derleme çıktıları taşınmamıştır; Unity bunları oluşturur.
+Ana menü, derlenecek oyunun ilk sahnesi olarak ayarlanmıştır.
+
+Bu hazırlanma ortamında Unity Editor yoktur. C# dosyaları gerçek C# sözdizimi
+ayrıştırıcısıyla, sahne/.meta referansları ve WAV dosyaları ayrıca kontrol
+edilmiştir. Unity derlemesi, canlı oyun ve işitsel test burada yapılmamıştır.
+Yukarıdaki son oynanış kontrolünü kendi bilgisayarında yap.
+
+Kaynak: Unity Hub proje açma yönergesi
+https://docs.unity.com/en-us/hub/project-manage
+
+LAZER GÖRSELİ
+-------------
+Kırmızı düz engel yerine şeffaf PNG lazer görseli bağlandı. Üst başlık yoktur;
+altta yayıcı, üstte açık ışıklı uç vardır. PNG: Assets/Art/Laser/NeonLaser.png.
+Engel prefabındaki LaserVisual, görseli taşır. Collider ve Obstacle scripti
+ana Engel nesnesindedir; mevcut can sistemi bu nesneyle çalışır.
+Lazerin glow/parlama sınırı hasar alanına dahil edilmez. Orijinal 0,5 x 1,5
+birim hasar alanı, engel çıkış sıklığı ve hız korunmuştur.
+Görsel bağlantısı ve PNG saydamlığı kontrol edilmiştir; Unity içindeki
+gerçek görünümü, boyutu ve çarpışmayı Play modunda kontrol et.
